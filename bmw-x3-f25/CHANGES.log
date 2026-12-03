@@ -2,3 +2,4 @@
 # Format: data | agent | zmiana / dowód | następny krok
 
 2026-11-28 | ChatGPT (GitHub connector, nie sesja Codex) | PASS: odczyt PR #2 i przegląd 5 plików (head 74c3b8fb6c6fa65fd4751a7ff4a2fe31b6f8c030); brak CHANGES.log w pierwotnym PR, niepełna konfiguracja w brief.md, brak kodu app/; repo publiczne, instrukcje wymagają przeglądu prywatności przed merge. Testów aplikacji nie wykonano. | Zweryfikować prywatność instrukcji przed scaleniem; STAN.md pozostaje bez zmian.
+2026-12-03 | Antigravity | PRZYGOTOWANE: dodano pełny projekt Android Car Launchera "Amber Cockpit" (Kotlin + Jetpack Compose) do `bmw-x3-f25/launcher/` wraz ze zrzutami UI w `launcher/docs/`, zaktualizowano `README.md`, `brief.md` i `STAN.md`; wcześniej potwierdzono lokalnie `assembleDebug` + `testDebugUnitTest` (BUILD SUCCESSFUL) oraz uruchomienie na Galaxy Tab A11 (`SM_X135F`). | Wypchnąć commit na `claude/new-session-kkpl7g` po autoryzacji GitHub i przeprowadzić review PR #2.

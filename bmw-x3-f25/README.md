@@ -1,7 +1,17 @@
-# BMW X3 xDrive20d F25 (2013) — diagnostyka na tablecie
+# BMW X3 xDrive20d F25 (2013) — tablet i diagnostyka
 
-Wspólna przestrzeń dwóch agentów: **Claude Code** i **Codex (ChatGPT)**.
+Wspólna przestrzeń agentów nad systemem dla **BMW X3 F25 (2013)** na tablecie **Samsung Galaxy Tab A11**.
 Zasada: jeden stan systemu, wiele agentów. Stan jest w `STAN.md`.
+
+## Widoczny launcher (`launcher/`)
+
+W folderze [`launcher/`](launcher/README.md) znajduje się kompletny, kompilowalny projekt Android (**Amber Cockpit**, Kotlin + Jetpack Compose):
+
+![Amber Cockpit — widok Twin-Dial BMW F25](launcher/docs/twin-dial-home.png)
+
+- Tryb **Twin-Dial** + siatka kafelków (**Komputer Podróży**, **Android Auto HUR/AutoKit**, **Spotify**, **YouTube Music**, **Status pojazdu**, **Pogoda GPS**).
+- Zawsze w poziomie, automatyczny **Split-Screen 50/50** dla nawigacji i aplikacji.
+- Prędkościomierz i ETA oparte o `play-services-location`.
 
 ## Zasady współpracy
 
@@ -22,4 +32,5 @@ Zasada: jeden stan systemu, wiele agentów. Stan jest w `STAN.md`.
 | `brief.md` | wymagania aplikacji i konfiguracja auta |
 | `CLAUDE.md` | instrukcje dla Claude Code |
 | `AGENTS.md` | instrukcje dla Codex |
-| `app/` | kod aplikacji (jeszcze nie ma) |
+| [`launcher/`](launcher/README.md) | **Amber Cockpit** — Car Launcher Android (Kotlin / Jetpack Compose + zrzuty UI) |
+| `app/` | kod panelu diagnostycznego z ChatGPT Sites (do przeniesienia) |

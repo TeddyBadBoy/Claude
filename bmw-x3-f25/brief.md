@@ -31,7 +31,8 @@ Każda informacja o aucie: **potwierdzona** albo **niepotwierdzona**, z podanym
 | Silnik | ZAŁOŻENIE: N47D20, 2.0 diesel | niepotwierdzone | sprawdzić po VIN (dowód rejestracyjny) |
 | Skrzynia | — | brak danych | dowód rejestracyjny / Wojtek |
 | System audio | — | brak danych | Wojtek |
-| Tablet | — | brak danych | Wojtek |
+| Tablet | Samsung Galaxy Tab A11 (8.7", 1340×800, SM-X135F) | potwierdzone | Wojtek + odczyt ADB (`SM_X135F`) |
+| Car Launcher | Amber Cockpit (`launcher/`, Kotlin + Jetpack Compose) | potwierdzone | zbudowano APK i uruchomiono na SM-X135F |
 | Aplikacja diagnostyczna | — | brak danych | do wyboru |
 | Adaptery / przewody | — | brak danych | zależy od aplikacji |
 
