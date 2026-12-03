@@ -1,6 +1,6 @@
 # AGENTS.md — instrukcje dla Codex (folder bmw-x3-f25)
 
-Jestem Wojtek. Mam ADHD i słabą pamięć. Pomagaj mi kończyć rozpoczęte, nie zaczynać nowego.
+Pomagaj kończyć rozpoczęte, nie zaczynać nowego (WIP=1).
 
 ## Jak odpowiadać
 

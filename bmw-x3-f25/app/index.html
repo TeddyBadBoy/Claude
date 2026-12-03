@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW X3 F25 — diagnostyka (szkielet)</title>
+<style>
+  :root {
+    --bg: #0b0d10; --panel: #14181d; --line: #252b33; --text: #e8eaed; --muted: #8b939e;
+    --amber: #ffb02e; --ok: #3ddc84; --warn: #ffb02e; --bad: #ff5c5c; --none: #6b7380;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* Tablet SM-X135F: 1340×800, poziomo */
+  .shell { display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
+  nav { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 12px;
+    display: flex; flex-direction: column; gap: 8px; }
+  .brand { color: var(--amber); font-weight: 700; letter-spacing: .08em; font-size: 13px;
+    padding: 0 10px 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  nav button { all: unset; cursor: pointer; padding: 14px 12px; border-radius: 10px;
+    color: var(--muted); font-weight: 600; transition: background .2s, color .2s, transform .15s; }
+  nav button:hover { background: #1b2128; color: var(--text); }
+  nav button:active { transform: scale(.97); }
+  nav button[aria-current="page"] { background: #231a0a; color: var(--amber);
+    box-shadow: inset 3px 0 0 var(--amber); }
+  .ro { margin-top: auto; font-size: 12px; color: var(--muted); padding: 10px; border: 1px dashed var(--line);
+    border-radius: 8px; }
+  main { overflow: auto; padding: 24px 28px; }
+  section { display: none; animation: in .25s ease-out; }
+  section.on { display: block; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px;
+    margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .now { border-color: #4a3510; background: linear-gradient(135deg, #1d160a, var(--panel)); }
+  .now .step { font-size: 19px; font-weight: 600; margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    letter-spacing: .03em; white-space: nowrap; }
+  .s-PASS, .s-WYKONANE, .s-potwierdzone { background: #10301f; color: var(--ok); }
+  .s-PRZYGOTOWANE, .s-niepotwierdzone { background: #33260b; color: var(--warn); }
+  .s-BLOCKED, .s-FAIL { background: #3a1414; color: var(--bad); }
+  .s-brak { background: #1e232a; color: var(--none); }
+  .src { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  label.tile { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+  label.tile:has(input:checked) { border-color: var(--amber); background: #1d160a; }
+  label.tile input { width: 22px; height: 22px; accent-color: var(--amber); margin: 2px 0 0; flex: none; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav aria-label="Widoki">
+    <div class="brand">BMW X3 F25 · DIAG</div>
+    <button data-view="dzisiaj" aria-current="page">Dzisiaj</button>
+    <button data-view="auto">Konfiguracja auta</button>
+    <button data-view="dane">Dane na ekranie</button>
+    <div class="ro">Tryb read-only: aplikacja nie łączy się z autem ani nie zmienia ustawień tabletu.</div>
+  </nav>
+  <main>
+    <section id="dzisiaj" class="on">
+      <h1>Dzisiaj</h1>
+      <p class="sub" id="stan-data"></p>
+      <div class="card now" id="teraz"></div>
+      <div class="card"><h2>Blokery</h2><table id="blokery"></table></div>
+      <div class="card"><h2>Decyzje</h2><table id="decyzje"></table></div>
+      <div class="card"><h2>Historia PASS / FAIL</h2><table id="historia"></table></div>
+    </section>
+
+    <section id="auto">
+      <h1>Konfiguracja auta</h1>
+      <p class="sub">Każde pole ma status i źródło albo sposób weryfikacji. Brak danych = brak danych, nie „OK”.</p>
+      <div class="legend" id="legenda"></div>
+      <div class="card"><table id="konfig"></table></div>
+    </section>
+
+    <section id="dane">
+      <h1>Dane na ekranie</h1>
+      <p class="sub">Zaznacz, co pokazywać. Dopóki nie ma adaptera OBD i aplikacji diagnostycznej, żadna z tych wartości nie jest odczytywana z auta.</p>
+      <div class="grid" id="parametry"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+// Dane w jednym miejscu. Źródło: STAN.md i brief.md (2026-12-03).
+// Celowo bez VIN i numeru rejestracyjnego — repo jest publiczne.
+const DATA = {
+  stanData: "2026-12-03",
+  teraz: {
+    krok: "Otworzyć app/index.html na Galaxy Tab A11 i przejść 3 widoki.",
+    status: "PRZYGOTOWANE",
+    wlasciciel: "Wojtek",
+    doneGdy: "Wszystkie 3 widoki działają poziomo na 1340×800, a tabela auta pokazuje statusy."
+  },
+  blokery: [
+    { co: "Mylące napięcie: „ZASILANIE AKU.” w launcherze to bateria tabletu", odblokowuje: "Zmiana etykiety w WeatherAndVehicleTiles.kt i TwinDialCockpitView.kt" },
+    { co: "Brak aplikacji diagnostycznej i adaptera OBD", odblokowuje: "Wybór aplikacji przez Wojtka" }
+  ],
+  decyzje: [
+    { data: "2026-11-28", decyzja: "Miejsce wspólne = to repo na GitHubie", powod: "oba agenty mają tu narzędzia i pliki" },
+    { data: "2026-12-03", decyzja: "Usunąć zdanie osobiste z CLAUDE.md i AGENTS.md", powod: "repo publiczne" },
+    { data: "2026-12-03", decyzja: "app/ startuje od minimalnego szkieletu, bez przenoszenia z ChatGPT Sites", powod: "kodu z Sites nie ma w repo" }
+  ],
+  historia: [
+    { data: "2026-11-28", co: "przegląd PR #2", wynik: "PASS", kto: "ChatGPT" },
+    { data: "2026-12-03", co: "przegląd launchera", wynik: "FAIL", kto: "Claude Code" },
+    { data: "2026-12-03", co: "szkielet app/index.html", wynik: "PRZYGOTOWANE", kto: "Claude Code" }
+  ],
+  // status: potwierdzone | niepotwierdzone | brak
+  auto: [
+    { pole: "Model", wartosc: "BMW X3 F25", status: "potwierdzone", zrodlo: "dowód rejestracyjny" },
+    { pole: "Wersja", wartosc: "xDrive20d", status: "potwierdzone", zrodlo: "dowód rejestracyjny" },
+    { pole: "Rocznik", wartosc: "2013 (1. rejestracja 2014)", status: "potwierdzone", zrodlo: "dowód rejestracyjny" },
+    { pole: "Silnik", wartosc: "diesel 1995 cm³, 135 kW", status: "potwierdzone", zrodlo: "dowód rejestracyjny" },
+    { pole: "Kod silnika", wartosc: "ZAŁOŻENIE: N47D20", status: "niepotwierdzone", zrodlo: "wydruk wyposażenia z ASO po VIN" },
+    { pole: "Skrzynia", wartosc: "automat; ZAŁOŻENIE: ZF 8HP", status: "niepotwierdzone", zrodlo: "automat — Wojtek; typ — wydruk z ASO po VIN" },
+    { pole: "System audio", wartosc: "ZAŁOŻENIE: CHAMP2 / Radio Professional, bez nawigacji", status: "niepotwierdzone", zrodlo: "wydruk wyposażenia z ASO po VIN" },
+    { pole: "Tablet", wartosc: "Samsung Galaxy Tab A11, SM-X135F, 1340×800", status: "potwierdzone", zrodlo: "odczyt ADB (SM_X135F)" },
+    { pole: "Car Launcher", wartosc: "Amber Cockpit (launcher/)", status: "potwierdzone", zrodlo: "APK uruchomiony na SM-X135F" },
+    { pole: "Aplikacja diagnostyczna", wartosc: "—", status: "brak", zrodlo: "do wyboru przez Wojtka" },
+    { pole: "Adaptery / przewody", wartosc: "—", status: "brak", zrodlo: "zależy od aplikacji diagnostycznej" }
+  ],
+  parametry: [
+    { id: "komputer", nazwa: "Komputer pokładowy", skad: "OBD / aplikacja diagnostyczna" },
+    { id: "spalanie_chw", nazwa: "Chwilowe spalanie", skad: "OBD (wyliczane z MAF lub wtrysku)" },
+    { id: "spalanie_sr", nazwa: "Średnie spalanie", skad: "OBD, liczone w aplikacji" },
+    { id: "zasieg", nazwa: "Zasięg", skad: "komputer auta — dostępność po OBD niepewna" },
+    { id: "predkosc", nazwa: "Prędkość", skad: "OBD; GPS w launcherze to inne źródło" },
+    { id: "obroty", nazwa: "Obroty", skad: "OBD" },
+    { id: "temperatura", nazwa: "Temperatura płynu chłodzącego", skad: "OBD" },
+    { id: "bledy", nazwa: "Błędy (DTC)", skad: "OBD — tylko odczyt, bez kasowania" },
+    { id: "akumulator", nazwa: "Napięcie akumulatora auta", skad: "OBD / adapter — nie bateria tabletu" }
+  ]
+};
+
+const STATUS_LABEL = { potwierdzone: "potwierdzone", niepotwierdzone: "niepotwierdzone", brak: "brak danych" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pill = s => `<span class="pill s-${esc(s)}">${esc(STATUS_LABEL[s] || s)}</span>`;
+const rows = (head, list, cell) =>
+  `<tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>` + list.map(x => `<tr>${cell(x)}</tr>`).join("");
+
+function render() {
+  const t = DATA.teraz;
+  document.getElementById("stan-data").textContent = `Stan z ${DATA.stanData} · jeden aktywny krok (WIP=1)`;
+  document.getElementById("teraz").innerHTML =
+    `<h2>Teraz</h2>${pill(t.status)}<div class="step">${esc(t.krok)}</div>
+     <div class="src">Właściciel: ${esc(t.wlasciciel)} · DONE GDY: ${esc(t.doneGdy)}</div>`;
+  document.getElementById("blokery").innerHTML = rows(["Bloker", "Odblokowuje"], DATA.blokery,
+    b => `<td>${esc(b.co)}</td><td class="src">${esc(b.odblokowuje)}</td>`);
+  document.getElementById("decyzje").innerHTML = rows(["Data", "Decyzja", "Powód"], DATA.decyzje,
+    d => `<td>${esc(d.data)}</td><td>${esc(d.decyzja)}</td><td class="src">${esc(d.powod)}</td>`);
+  document.getElementById("historia").innerHTML = rows(["Data", "Co", "Wynik", "Kto"], DATA.historia,
+    h => `<td>${esc(h.data)}</td><td>${esc(h.co)}</td><td>${pill(h.wynik)}</td><td class="src">${esc(h.kto)}</td>`);
+
+  const ile = s => DATA.auto.filter(a => a.status === s).length;
+  document.getElementById("legenda").innerHTML =
+    Object.keys(STATUS_LABEL).map(s => `${pill(s)} ${ile(s)}`).join(" &nbsp; ");
+  document.getElementById("konfig").innerHTML = rows(["Pole", "Wartość", "Status", "Źródło / weryfikacja"], DATA.auto,
+    a => `<td><b>${esc(a.pole)}</b></td><td>${esc(a.wartosc)}</td><td>${pill(a.status)}</td><td class="src">${esc(a.zrodlo)}</td>`);
+
+  const wybrane = load();
+  document.getElementById("parametry").innerHTML = DATA.parametry.map(p =>
+    `<label class="tile"><input type="checkbox" data-id="${esc(p.id)}" ${wybrane.includes(p.id) ? "checked" : ""}>
+     <span><b>${esc(p.nazwa)}</b><span class="src">Źródło: ${esc(p.skad)}</span><br>${pill("brak")}</span></label>`).join("");
+}
+
+// Wybór parametrów pamiętany lokalnie w przeglądarce. Brak pamięci = działa bez zapisu.
+const KEY = "bmw-f25-parametry";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
+function save(ids) { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch {} }
+
+document.addEventListener("change", e => {
+  if (!e.target.matches("#parametry input")) return;
+  save([...document.querySelectorAll("#parametry input:checked")].map(i => i.dataset.id));
+});
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(x => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "page");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.view));
+}));
+
+render();
+</script>
+</body>
+</html>

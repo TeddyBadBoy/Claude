@@ -33,4 +33,4 @@ W folderze [`launcher/`](launcher/README.md) znajduje się kompletny, kompilowal
 | `CLAUDE.md` | instrukcje dla Claude Code |
 | `AGENTS.md` | instrukcje dla Codex |
 | [`launcher/`](launcher/README.md) | **Amber Cockpit** — Car Launcher Android (Kotlin / Jetpack Compose + zrzuty UI) |
-| `app/` | kod panelu diagnostycznego z ChatGPT Sites (do przeniesienia) |
+| [`app/index.html`](app/index.html) | panel diagnostyczny — szkielet: 3 widoki z `brief.md`, statusy danych auta |
