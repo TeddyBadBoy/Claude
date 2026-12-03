@@ -1,24 +1,30 @@
 # STAN — jeden aktywny krok
 
-Aktualizacja: 2026-12-03 · ostatnio: Antigravity
+Aktualizacja: 2026-12-03 · ostatnio: Claude Code
 
 ## TERAZ (WIP=1)
 
-- **Krok:** przegląd PR #2 z dodanym launcherem `bmw-x3-f25/launcher/` oraz
-  ocena prywatności instrukcji przed scaleniem do `main`.
-- **Status:** PRZYGOTOWANE
-- **Właściciel:** Wojtek (push/przegląd prywatności) → Codex / Claude Code (review)
-- **DONE GDY:** zmiany są na gałęzi `claude/new-session-kkpl7g` i drugi agent
-  dopisał wynik przeglądu do `CHANGES.log`.
+- **Krok:** decyzja Wojtka o prywatności — repo `TeddyBadBoy/Claude` jest
+  publiczne, a `CLAUDE.md` i `AGENTS.md` zawierają zdanie o ADHD i pamięci
+  przy imieniu i nazwisku z `LICENSE`.
+- **Status:** BLOCKED — czeka na decyzję Wojtka, nikt inny jej nie podejmuje.
+- **Właściciel:** Wojtek
+- **DONE GDY:** w tabeli Decyzje jest wpis z 2026-12-03 i zdanie o ADHD jest
+  usunięte z publicznych plików albo repo jest prywatne.
 
 ## Następny krok (kolejka, nieaktywny)
 
-- Przenieść szkielet aplikacji diagnostycznej z ChatGPT Sites (`index.html`,
-  modale, formularze) do `app/`. Źródło: sesja „Work" w ChatGPT z 27.11.2026.
+1. Poprawić kafelek `STATUS POJAZDU / ZASILANIE AKU.` i pigułkę `5.0V` — pokazują
+   napięcie baterii tabletu, nie akumulatora auta. Przemianować albo ukryć.
+2. Przenieść szkielet aplikacji diagnostycznej z ChatGPT Sites (`index.html`,
+   modale, formularze) do `app/`. Źródło: sesja „Work" w ChatGPT z 27.11.2026.
 
 ## Blokery
 
-- brak (po stronie repozytorium lokalnego; do wypchnięcia na GitHub potrzebna autoryzacja konta GitHub po stronie Wojtka)
+- **Prywatność:** publiczne repo + zdanie o ADHD w `CLAUDE.md` i `AGENTS.md`.
+  Odblokowuje: decyzja Wojtka (prywatne repo / skrócony tekst instrukcji).
+- **Mylące napięcie:** UI podaje napięcie tabletu jako „ZASILANIE AKU.".
+  Odblokowuje: zmiana etykiety w `WeatherAndVehicleTiles.kt` i `TwinDialCockpitView.kt`.
 
 ## Decyzje
 
@@ -36,3 +42,4 @@ Aktualizacja: 2026-12-03 · ostatnio: Antigravity
 | 2026-11-28 | szkielet przestrzeni wspólnej | PRZYGOTOWANE | Claude Code |
 | 2026-11-28 | pierwszy przegląd PR #2 (`bmw-x3-f25/`) | PASS | ChatGPT (GitHub connector) |
 | 2026-12-03 | dodanie `bmw-x3-f25/launcher/` (Amber Cockpit + zrzuty UI) | PRZYGOTOWANE | Antigravity |
+| 2026-12-03 | przegląd PR #2: uprawnienia, sekrety, sieć, prywatność, zgodność z brief.md | PASS z 2 × FAIL (prywatność, napięcie) | Claude Code |
