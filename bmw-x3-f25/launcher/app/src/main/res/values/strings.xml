@@ -88,11 +88,11 @@
     <string name="tile_weather_humidity">WILG.</string>
     <string name="tile_weather_feels">ODCZUW.</string>
     <string name="cd_refresh_weather">Odśwież pogodę</string>
-    <string name="tile_vehicle_status">STATUS POJAZDU</string>
+    <string name="tile_vehicle_status">STATUS TABLETU</string>
     <string name="vehicle_power_ignition">ZASILANIE USB</string>
-    <string name="vehicle_power_battery">ZASILANIE AKU.</string>
-    <string name="vehicle_voltage">NAPIĘCIE</string>
-    <string name="vehicle_temp">TEMP. JEDN.</string>
+    <string name="vehicle_power_battery">BATERIA TABLETU</string>
+    <string name="vehicle_voltage">NAPIĘCIE TABLETU</string>
+    <string name="vehicle_temp">TEMP. TABLETU</string>
     <string name="vehicle_drive_mode">TRYB JAZDY</string>
     <string name="vehicle_gps_signal">SYGNAŁ GPS</string>
 

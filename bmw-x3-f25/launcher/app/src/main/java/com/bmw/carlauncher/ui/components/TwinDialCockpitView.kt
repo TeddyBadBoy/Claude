@@ -36,7 +36,6 @@ import androidx.compose.material.icons.rounded.BatteryStd
 import androidx.compose.material.icons.rounded.CastConnected
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.DirectionsCar
 import androidx.compose.material.icons.rounded.GpsFixed
 import androidx.compose.material.icons.rounded.GpsNotFixed
 import androidx.compose.material.icons.rounded.Home
@@ -896,7 +895,7 @@ private fun CenterRoadPerspectiveStage(
                     .testTag("center_vehicle_status_pill")
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.DirectionsCar,
+                    imageVector = Icons.Rounded.BatteryStd,
                     contentDescription = stringResource(R.string.tile_vehicle_status),
                     tint = colors.amberPrimary,
                     modifier = Modifier.size(16.dp)
