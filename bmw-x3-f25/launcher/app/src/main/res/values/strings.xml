@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amber Cockpit</string>
+
+    <!-- Status Bar & Modes -->
+    <string name="mode_comfort">COMFORT</string>
+    <string name="mode_sport">SPORT</string>
+    <string name="mode_night">NIGHT</string>
+    <string name="gps_locked">GPS OK</string>
+    <string name="gps_searching">SZUKAM GPS</string>
+    <string name="gps_no_permission">WŁĄCZ GPS</string>
+    <string name="gps_disabled">GPS WYŁĄCZONY</string>
+    <string name="charging_label">ŁADOWANIE</string>
+    <string name="battery_label">BATERIA</string>
+
+    <!-- Speedometer & Trip Computer -->
+    <string name="unit_kmh">KM/H</string>
+    <string name="unit_mph">MPH</string>
+    <string name="trip_distance">TRIP A</string>
+    <string name="trip_max_speed">MAX</string>
+    <string name="trip_duration">CZAS</string>
+    <string name="trip_reset">RESET</string>
+    <string name="altitude_label">WYS.</string>
+    <string name="accuracy_label">DOKŁ.</string>
+    <string name="cd_reset_trip">Zeruj licznik trasy</string>
+    <string name="cd_gps_status">Status sygnału GPS</string>
+
+    <!-- Dashboard Tiles -->
+    <string name="tile_navigation">NAWIGACJA</string>
+    <string name="tile_navigation_launch">URUCHOM MAPĘ</string>
+    <string name="tile_navigation_none">BRAK APLIKACJI MAP</string>
+    <string name="tile_navigation_coords_waiting">Oczekiwanie na sygnał GPS…</string>
+    <string name="tile_media">MEDIA I AUDIO</string>
+    <string name="tile_media_open_player">ODTWARZACZ</string>
+    <string name="tile_media_system_control">Sterowanie systemowe</string>
+    <string name="tile_telemetry">ZASILANIE I TABLICA</string>
+    <string name="tile_shortcuts">SZYBKIE SKRÓTY</string>
+    <string name="tile_shortcuts_empty">Przypnij aplikacje w menu Aplikacje</string>
+    <string name="tile_phone">TELEFON</string>
+    <string name="tile_apps">APLIKACJE</string>
+    <string name="tile_settings">USTAWIENIA</string>
+    <string name="tile_cockpit">KOKPIT</string>
+
+    <!-- Media Controls Content Descriptions -->
+    <string name="cd_media_prev">Poprzedni utwór</string>
+    <string name="cd_media_play_pause">Odtwarzaj lub wstrzymaj</string>
+    <string name="cd_media_next">Następny utwór</string>
+    <string name="cd_volume_down">Zmniejsz głośność</string>
+    <string name="cd_volume_up">Zwiększ głośność</string>
+    <string name="cd_volume_mute">Wycisz dźwięk</string>
+    <string name="cd_night_dimmer">Przełącz przyciemnienie nocne</string>
+
+    <!-- App Drawer -->
+    <string name="drawer_title">APLIKACJE SYSTEMOWE</string>
+    <string name="drawer_search_hint">Szukaj aplikacji…</string>
+    <string name="drawer_filter_all">Wszystkie</string>
+    <string name="drawer_filter_nav">Nawigacja</string>
+    <string name="drawer_filter_media">Muzyka</string>
+    <string name="drawer_filter_pinned">Przypięte</string>
+    <string name="drawer_empty">Brak aplikacji w tej kategorii</string>
+    <string name="cd_pin_app">Przypnij lub odepnij z kokpitu</string>
+    <string name="cd_close_overlay">Powrót do kokpitu</string>
+
+    <!-- Settings -->
+    <string name="settings_title">USTAWIENIA KOKPITU</string>
+    <string name="settings_drive_mode">Tryb podświetlenia zegarów</string>
+    <string name="settings_speed_unit">Jednostka prędkości</string>
+    <string name="settings_gauge_scale">Skala prędkościomierza</string>
+    <string name="settings_keep_screen_on">Ekran zawsze włączony (tryb jazdy)</string>
+    <string name="settings_night_dimmer">Przyciemnienie nocne (filtr Amber)</string>
+    <string name="settings_default_nav">Domyślna aplikacja nawigacji</string>
+    <string name="settings_default_music">Domyślna aplikacja muzyczna</string>
+    <string name="settings_auto_detect">Automatycznie</string>
+    <string name="settings_set_home">Ustaw jako domyślny Launcher</string>
+    <string name="settings_set_home_desc">Otwiera ustawienia ekranu głównego Androida (Galaxy Tab A11)</string>
+    <string name="settings_gps_permission">Uprawnienie lokalizacji GPS</string>
+    <string name="settings_gps_granted">Przyznane</string>
+    <string name="settings_gps_request">Nadaj uprawnienie</string>
+    <string name="toast_app_not_found">Nie znaleziono zainstalowanej aplikacji</string>
+    <string name="cd_cockpit_backdrop">Tło kokpitu samochodowego</string>
+
+    <!-- Weather & Vehicle Status Grid Tiles -->
+    <string name="tile_weather">POGODA NA TRASIE</string>
+    <string name="tile_weather_waiting_gps">Włącz GPS, aby pobrać pogodę</string>
+    <string name="tile_weather_loading">Pobieranie pogody…</string>
+    <string name="tile_weather_error">Brak połączenia z pogodą</string>
+    <string name="tile_weather_wind">WIATR</string>
+    <string name="tile_weather_humidity">WILG.</string>
+    <string name="tile_weather_feels">ODCZUW.</string>
+    <string name="cd_refresh_weather">Odśwież pogodę</string>
+    <string name="tile_vehicle_status">STATUS TABLETU</string>
+    <string name="vehicle_power_ignition">ZASILANIE USB</string>
+    <string name="vehicle_power_battery">BATERIA TABLETU</string>
+    <string name="vehicle_voltage">NAPIĘCIE TABLETU</string>
+    <string name="vehicle_temp">TEMP. TABLETU</string>
+    <string name="vehicle_drive_mode">TRYB JAZDY</string>
+    <string name="vehicle_gps_signal">SYGNAŁ GPS</string>
+
+    <!-- IVI Navigation Shortcuts & Dedicated Media Grid Tiles -->
+    <string name="nav_panel_title">NAWIGACJA</string>
+    <string name="app_waze">Waze</string>
+    <string name="app_yanosik">Yanosik</string>
+    <string name="app_google_maps">Google Maps</string>
+    <string name="app_spotify">Spotify</string>
+    <string name="app_youtube_music">YouTube Music</string>
+    <string name="tile_spotify_subtitle">Odtwarzacz muzyki • Audio</string>
+    <string name="tile_ytmusic_subtitle">Muzyka i playlisty • Audio</string>
+    <string name="action_open_app">OTWÓRZ</string>
+    <string name="status_ready">GOTOWA</string>
+    <string name="status_not_installed">BRAK</string>
+    <string name="ivi_clock_label">CZAS SYSTEMOWY</string>
+    <string name="badge_split_50_50">SPLIT 50/50</string>
+    <string name="badge_split_active">TRYB PODZIELONY</string>
+    <string name="settings_nav_split_screen">Wszystkie aplikacje 50/50 w poziomie (Split-Screen)</string>
+    <string name="settings_auto_split_start">Automatyczny podział 50/50 przy starcie</string>
+    <string name="settings_auto_split_off">Wyłączony</string>
+
+    <!-- Trip Computer Tile -->
+    <string name="tile_trip_computer">KOMPUTER PODRÓŻY</string>
+    <string name="trip_traveled">PRZEJECHANO</string>
+    <string name="trip_eta">SZACOWANY CZAS (ETA)</string>
+    <string name="trip_remaining">DO CELU</string>
+    <string name="trip_avg_speed">ŚR. PRĘDK.</string>
+    <string name="trip_new_trip">NOWA TRASA</string>
+    <string name="trip_eta_waiting">Brak ruchu GPS</string>
+    <string name="trip_eta_arrived">Cel osiągnięty</string>
+    <string name="cd_trip_target_minus">Zmniejsz dystans celu</string>
+    <string name="cd_trip_target_plus">Zwiększ dystans celu</string>
+
+    <!-- Android Auto Receiver Tile & Shortcuts -->
+    <string name="tile_android_auto">ANDROID AUTO</string>
+    <string name="aa_short_label">AA</string>
+    <string name="aa_subtitle_install">Odbiornik HUR / Carlinkit AutoKit • z telefonu</string>
+    <string name="aa_mode_split">SPLIT 50/50</string>
+    <string name="aa_mode_fullscreen">PEŁNY EKRAN</string>
+    <string name="aa_action_launch">URUCHOM AA</string>
+    <string name="aa_action_install">ZAINSTALUJ HUR</string>
+    <string name="aa_status_not_installed">BRAK ODBIORNIKA</string>
+    <string name="settings_aa_launch_mode">Tryb otwierania Android Auto (HUR / AutoKit)</string>
+</resources>
