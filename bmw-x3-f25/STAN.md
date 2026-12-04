@@ -1,22 +1,20 @@
 # STAN — jeden aktywny krok
 
-Aktualizacja: 2026-12-03 18:10 · ostatnio: Claude Code
+Aktualizacja: 2026-12-04 · ostatnio: Claude Code
 
 ## TERAZ (WIP=1)
 
-- **Krok:** otworzyć `app/index.html` na Galaxy Tab A11 (poziomo) i przejść
-  3 widoki: Dzisiaj, Konfiguracja auta, Dane na ekranie.
-- **Status:** PRZYGOTOWANE — kod w repo, test w Chromium 1340×800 bez błędów.
-- **Właściciel:** Wojtek
-- **DONE GDY:** na tablecie działają 3 widoki, tabela auta pokazuje statusy,
-  a zaznaczony parametr zostaje po odświeżeniu. Wynik PASS/FAIL w Historii.
+- **Krok:** poprawić kafelek `STATUS POJAZDU / ZASILANIE AKU.` i pigułkę `5.0V`
+  w launcherze — pokazują napięcie baterii tabletu, nie akumulatora auta.
+- **Status:** PRZYGOTOWANE — pliki wskazane, zmiana to etykiety w dwóch miejscach.
+- **Właściciel:** Claude Code (po decyzji Wojtka: przemianować czy ukryć)
+- **DONE GDY:** w `WeatherAndVehicleTiles.kt` i `TwinDialCockpitView.kt` napięcie
+  jest podpisane jako bateria tabletu albo kafelek znika do czasu podpięcia OBD.
 
 ## Następny krok (kolejka, nieaktywny)
 
-1. Poprawić kafelek `STATUS POJAZDU / ZASILANIE AKU.` i pigułkę `5.0V` — pokazują
-   napięcie baterii tabletu, nie akumulatora auta. Przemianować albo ukryć.
-2. Komputer podróży w launcherze: ujednolicić czas i prędkość (diagnoza w `CHANGES.log`).
-3. Wybór aplikacji diagnostycznej i adaptera OBD → uzupełnić `brief.md` i `app/`.
+1. Komputer podróży w launcherze: ujednolicić czas i prędkość (diagnoza w `CHANGES.log`).
+2. Wybór aplikacji diagnostycznej i adaptera OBD → uzupełnić `brief.md` i `app/`.
 
 ## Blokery
 
@@ -45,4 +43,5 @@ Aktualizacja: 2026-12-03 18:10 · ostatnio: Claude Code
 | 2026-11-28 | pierwszy przegląd PR #2 (`bmw-x3-f25/`) | PASS | ChatGPT (GitHub connector) |
 | 2026-12-03 | dodanie `bmw-x3-f25/launcher/` (Amber Cockpit + zrzuty UI) | PRZYGOTOWANE | Antigravity |
 | 2026-12-03 | przegląd PR #2: uprawnienia, sekrety, sieć, prywatność, zgodność z brief.md | PASS z 2 × FAIL (prywatność, napięcie) | Claude Code |
+| 2026-12-04 | test `app/index.html` w emulowanym Tab A11 (893×533 CSS, dotyk) | PASS — 3 widoki, bez poziomego przewijania, zapamiętywanie działa, 0 błędów | Claude Code |
 | 2026-12-03 | szkielet `app/index.html` (3 widoki, test Playwright 1340×800, 0 błędów konsoli) | PRZYGOTOWANE | Claude Code |
